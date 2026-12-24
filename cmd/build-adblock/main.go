@@ -351,8 +351,8 @@ func run() error {
 		tag       string
 		threshold int
 	}{
-		{"sing-box-adblock", 2},
-		{"sing-box-adblock-lite", 3},
+		{"singbox-adblock", 2},
+		{"singbox-adblock-lite", 3},
 	} {
 		suffix := buildSet(suffixVotes, high, variant.threshold)
 		exact := buildSet(exactVotes, high, variant.threshold)

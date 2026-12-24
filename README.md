@@ -4,27 +4,27 @@ sing-box 广告拦截远程规则集，每日自动构建。两个版本：
 
 | tag | 说明 |
 |---|---|
-| `sing-box-adblock` | 完整版：高权重源单源入集，其余域名需 2 个独立源收录 |
-| `sing-box-adblock-lite` | 精简版：高权重源单源入集，其余域名需 3 个独立源收录，体积与误杀更低 |
+| `singbox-adblock` | 完整版：高权重源单源入集，其余域名需 2 个独立源收录 |
+| `singbox-adblock-lite` | 精简版：高权重源单源入集，其余域名需 3 个独立源收录，体积与误杀更低 |
 
 ## 使用
 
 ```json
 {
   "type": "remote",
-  "tag": "sing-box-adblock",
+  "tag": "singbox-adblock",
   "format": "binary",
-  "url": "https://cdn.jsdelivr.net/gh/tikw-1130/ads-bolock@rule-set/{tag}.srs",
+  "url": "https://cdn.jsdelivr.net/gh/tikw-1130/ads-block@rule-set/{tag}.srs",
   "download_detour": "direct"
 }
 ```
 
-`{tag}` 换成 `sing-box-adblock` 或 `sing-box-adblock-lite`。rule-set 二进制版本为 2，兼容 sing-box 1.11 及以上。
+`{tag}` 换成 `singbox-adblock` 或 `singbox-adblock-lite`。rule-set 二进制版本为 2，兼容 sing-box 1.11 及以上。
 
 路由中拦截示例：
 
 ```json
-{ "rule_set": ["sing-box-adblock"], "action": "reject" }
+{ "rule_set": ["singbox-adblock"], "action": "reject" }
 ```
 
 ## 构建方法
