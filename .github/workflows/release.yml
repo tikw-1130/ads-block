@@ -1,0 +1,29 @@
+name: Publish sing-box adblock rules
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: sing-box-adblock-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache: true
+      - name: Build artifacts
+        run: go run ./cmd/build-adblock
+      - name: Publish rule-set branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/publish-branches.sh
+          scripts/publish-branches.sh
