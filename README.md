@@ -1,25 +1,26 @@
 # ads-block
 
-sing-box 广告拦截远程规则集，每日自动构建，rule-set 二进制版本 2，兼容 sing-box 1.11 及以上。
+基于上游广告过滤列表自动生成 `sing-box` 远程 rule-set 文件。
+下载地址：
+- `adblock`：https://github.com/tikw-1130/ads-block/tree/rule-set
 
-## 使用
+## sing-box 远程 rule-set 示例
 
 ```json
 {
-  "type": "remote",
-  "tag": "singbox-adblock",
-  "format": "binary",
-  "url": "https://cdn.jsdelivr.net/gh/tikw-1130/ads-block@rule-set/{tag}.srs",
-  "download_detour": "direct"
+  "route": {
+    "rule_set": [
+      {
+        "tag": "singbox-adblock",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://cdn.jsdelivr.net/gh/tikw-1130/ads-block@rule-set/singbox-adblock.srs"
+      }
+    ]
+  }
 }
 ```
 
-路由中拦截：
+## 许可提醒
 
-```json
-{ "rule_set": ["singbox-adblock"], "action": "reject" }
-```
-
-## 开源
-
-本仓库代码开源，规则数据来自各上游开源过滤列表（AWAvenue、OISD、anti-AD、AdGuard、EasyList、HaGeZi、StevenBlack、AdRules 等），版权归各上游项目所有。
+本仓库生成的规则文件基于上游公开数据重新整理并分发，使用前请自行确认上游项目的许可证、免责声明和再分发要求。
